@@ -1,0 +1,79 @@
+{
+  "market": {
+    "S": 100.0,
+    "r": 0.03,
+    "q": 0.0,
+    "sigma": 0.2
+  },
+  "maturities": [
+    0.25,
+    0.6875,
+    1.125,
+    1.5625,
+    2.0
+  ],
+  "train": {
+    "n_strikes_per_maturity": 32,
+    "strike_min": 60.0,
+    "strike_max": 140.0
+  },
+  "test": {
+    "n": 3000,
+    "numpy_seed": 2026,
+    "strike_range": [
+      60.0,
+      140.0
+    ],
+    "maturity_range": [
+      0.25,
+      2.0
+    ]
+  },
+  "model": {
+    "inputs": [
+      "strike",
+      "maturity"
+    ],
+    "hidden_layers": [
+      64,
+      64
+    ],
+    "activation": "tanh",
+    "output": "call price (standardised)",
+    "constraints": "none",
+    "arbitrage_penalty": "none"
+  },
+  "training": {
+    "torch_seed": 42,
+    "loss": "MSE on standardised prices",
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "batch": "full batch (all 160 observations)",
+    "max_epochs": 20000,
+    "convergence_check": "none: all max_epochs are run (no early stopping)",
+    "checkpoint_selection": {
+      "rule": "primary model = weights with the lowest full-batch training MSE over all 20,000 epochs (ties -> earliest epoch). Selected on training loss only; test data are never used for selection.",
+      "loss_definition": "training_loss.csv row e is the MSE of the weights at the start of epoch e, i.e. before that epoch's Adam update",
+      "history": "revision 2. Revision 1 used the final-epoch weights as primary; its final epoch fell inside a transient Adam loss spike, so this rule was adopted after seeing revision-1 results. Final-epoch results are retained as a sensitivity analysis."
+    },
+    "input_normalisation": "z-score per input using training mean/std",
+    "output_normalisation": "z-score using training price mean/std",
+    "dtype": "float64",
+    "device": "cpu"
+  },
+  "shape_checks": {
+    "n_dense_strikes": 801,
+    "strike_min": 60.0,
+    "strike_max": 140.0,
+    "tolerance": 1e-08,
+    "sensitivity_tolerances": [
+      0.0,
+      1e-08,
+      1e-06,
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "prices_used": "neural-network predictions (float64)"
+  }
+}

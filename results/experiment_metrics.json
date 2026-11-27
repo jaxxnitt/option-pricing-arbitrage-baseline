@@ -1,0 +1,472 @@
+{
+  "primary_model": "selected checkpoint (lowest training MSE)",
+  "selected_checkpoint": {
+    "epoch": 19966,
+    "training_loss_standardised": 1.9528684323717413e-07,
+    "train_metrics": {
+      "rmse": 0.005736488407616068,
+      "mae": 0.0040914600629294385,
+      "max_abs_error": 0.01705673259104401,
+      "mean_actual_price": 14.413127885589011,
+      "relative_rmse_pct": 0.0398004406340674,
+      "n": 160
+    },
+    "test_metrics": {
+      "rmse": 0.05912247052051565,
+      "mae": 0.03453687994075384,
+      "max_abs_error": 0.3013865763041448,
+      "mean_actual_price": 14.128539876127887,
+      "relative_rmse_pct": 0.4184612921000506,
+      "n": 3000
+    },
+    "shape_violations": {
+      "monotonicity": {
+        "comparisons": 4000,
+        "violations": 69,
+        "violation_pct": 1.725,
+        "worst_violation_magnitude": 0.00045783698599777267
+      },
+      "convexity": {
+        "comparisons": 3995,
+        "violations": 169,
+        "violation_pct": 4.230287859824781,
+        "worst_violation_magnitude": 0.00022384727552804407
+      },
+      "calendar": {
+        "comparisons": 3204,
+        "violations": 0,
+        "violation_pct": 0.0,
+        "worst_violation_magnitude": 0.0
+      }
+    },
+    "violation_locations": {
+      "monotonicity": [
+        {
+          "maturity": 0.25,
+          "segments": [
+            {
+              "strike_min": 133.10000000000002,
+              "strike_max": 139.9,
+              "count": 69,
+              "worst_magnitude": 0.00045783698599777267
+            }
+          ]
+        }
+      ],
+      "convexity": [
+        {
+          "maturity": 0.25,
+          "segments": [
+            {
+              "strike_min": 60.1,
+              "strike_max": 64.3,
+              "count": 43,
+              "worst_magnitude": 0.00022384727552804407
+            },
+            {
+              "strike_min": 71.7,
+              "strike_max": 76.3,
+              "count": 47,
+              "worst_magnitude": 6.482438102750621e-06
+            }
+          ]
+        },
+        {
+          "maturity": 0.6875,
+          "segments": [
+            {
+              "strike_min": 60.1,
+              "strike_max": 62.6,
+              "count": 26,
+              "worst_magnitude": 0.00013776105741669653
+            }
+          ]
+        },
+        {
+          "maturity": 1.125,
+          "segments": [
+            {
+              "strike_min": 60.1,
+              "strike_max": 61.7,
+              "count": 17,
+              "worst_magnitude": 6.979830806841392e-05
+            }
+          ]
+        },
+        {
+          "maturity": 1.5625,
+          "segments": [
+            {
+              "strike_min": 60.1,
+              "strike_max": 61.4,
+              "count": 14,
+              "worst_magnitude": 6.234698498275293e-05
+            }
+          ]
+        },
+        {
+          "maturity": 2.0,
+          "segments": [
+            {
+              "strike_min": 60.1,
+              "strike_max": 62.2,
+              "count": 22,
+              "worst_magnitude": 0.0001084390184544759
+            }
+          ]
+        }
+      ],
+      "calendar": []
+    },
+    "tolerance_sensitivity": [
+      {
+        "tolerance": 0.0,
+        "monotonicity": 69,
+        "convexity": 170,
+        "calendar": 0
+      },
+      {
+        "tolerance": 1e-08,
+        "monotonicity": 69,
+        "convexity": 169,
+        "calendar": 0
+      },
+      {
+        "tolerance": 1e-06,
+        "monotonicity": 68,
+        "convexity": 162,
+        "calendar": 0
+      },
+      {
+        "tolerance": 0.0001,
+        "monotonicity": 59,
+        "convexity": 27,
+        "calendar": 0
+      },
+      {
+        "tolerance": 0.001,
+        "monotonicity": 0,
+        "convexity": 0,
+        "calendar": 0
+      },
+      {
+        "tolerance": 0.01,
+        "monotonicity": 0,
+        "convexity": 0,
+        "calendar": 0
+      }
+    ],
+    "min_calendar_difference": 0.18738710490000265,
+    "min_predicted_price_on_grid": -0.0010110460492889217,
+    "supplementary_negative_prices_on_grid": {
+      "count": 27,
+      "of": 4005,
+      "by_maturity": [
+        {
+          "maturity": 0.25,
+          "count": 27,
+          "strike_min": 131.9,
+          "strike_max": 134.5,
+          "most_negative": -0.0010110460492889217
+        }
+      ]
+    }
+  },
+  "sensitivity_final_epoch": {
+    "epoch": 20000,
+    "description": "weights after the last (20,000th) Adam update; not the primary result",
+    "training_loss_standardised": 1.1611015337951718e-06,
+    "train_metrics": {
+      "rmse": 0.013987649041466385,
+      "mae": 0.010760198027931548,
+      "max_abs_error": 0.047548090036286794,
+      "mean_actual_price": 14.413127885589011,
+      "relative_rmse_pct": 0.09704797704217943,
+      "n": 160
+    },
+    "test_metrics": {
+      "rmse": 0.06216086508023134,
+      "mae": 0.035944198378967146,
+      "max_abs_error": 0.3158882258349074,
+      "mean_actual_price": 14.128539876127887,
+      "relative_rmse_pct": 0.4399666605695092,
+      "n": 3000
+    },
+    "shape_violations": {
+      "monotonicity": {
+        "comparisons": 4000,
+        "violations": 70,
+        "violation_pct": 1.75,
+        "worst_violation_magnitude": 0.0004728774636610922
+      },
+      "convexity": {
+        "comparisons": 3995,
+        "violations": 170,
+        "violation_pct": 4.25531914893617,
+        "worst_violation_magnitude": 0.00022356977132886868
+      },
+      "calendar": {
+        "comparisons": 3204,
+        "violations": 0,
+        "violation_pct": 0.0,
+        "worst_violation_magnitude": 0.0
+      }
+    },
+    "violation_locations": {
+      "monotonicity": [
+        {
+          "maturity": 0.25,
+          "segments": [
+            {
+              "strike_min": 133.0,
+              "strike_max": 139.9,
+              "count": 70,
+              "worst_magnitude": 0.0004728774636610922
+            }
+          ]
+        }
+      ],
+      "convexity": [
+        {
+          "maturity": 0.25,
+          "segments": [
+            {
+              "strike_min": 60.1,
+              "strike_max": 64.3,
+              "count": 43,
+              "worst_magnitude": 0.00022356977132886868
+            },
+            {
+              "strike_min": 71.6,
+              "strike_max": 76.3,
+              "count": 48,
+              "worst_magnitude": 6.565323342755391e-06
+            }
+          ]
+        },
+        {
+          "maturity": 0.6875,
+          "segments": [
+            {
+              "strike_min": 60.1,
+              "strike_max": 62.6,
+              "count": 26,
+              "worst_magnitude": 0.0001375642460956783
+            }
+          ]
+        },
+        {
+          "maturity": 1.125,
+          "segments": [
+            {
+              "strike_min": 60.1,
+              "strike_max": 61.7,
+              "count": 17,
+              "worst_magnitude": 6.978268869062276e-05
+            }
+          ]
+        },
+        {
+          "maturity": 1.5625,
+          "segments": [
+            {
+              "strike_min": 60.1,
+              "strike_max": 61.4,
+              "count": 14,
+              "worst_magnitude": 6.253133656741738e-05
+            }
+          ]
+        },
+        {
+          "maturity": 2.0,
+          "segments": [
+            {
+              "strike_min": 60.1,
+              "strike_max": 62.2,
+              "count": 22,
+              "worst_magnitude": 0.00010883486515922414
+            }
+          ]
+        }
+      ],
+      "calendar": []
+    },
+    "tolerance_sensitivity": [
+      {
+        "tolerance": 0.0,
+        "monotonicity": 70,
+        "convexity": 170,
+        "calendar": 0
+      },
+      {
+        "tolerance": 1e-08,
+        "monotonicity": 70,
+        "convexity": 170,
+        "calendar": 0
+      },
+      {
+        "tolerance": 1e-06,
+        "monotonicity": 70,
+        "convexity": 163,
+        "calendar": 0
+      },
+      {
+        "tolerance": 0.0001,
+        "monotonicity": 61,
+        "convexity": 27,
+        "calendar": 0
+      },
+      {
+        "tolerance": 0.001,
+        "monotonicity": 0,
+        "convexity": 0,
+        "calendar": 0
+      },
+      {
+        "tolerance": 0.01,
+        "monotonicity": 0,
+        "convexity": 0,
+        "calendar": 0
+      }
+    ],
+    "min_calendar_difference": 0.1881065735318881,
+    "min_predicted_price_on_grid": 0.003991921347836325,
+    "supplementary_negative_prices_on_grid": {
+      "count": 0,
+      "of": 4005,
+      "by_maturity": []
+    }
+  },
+  "training": {
+    "epochs_run": 20000,
+    "loss_at_start_of_last_epoch_standardised": 3.841386110310275e-05,
+    "loss_after_last_update_standardised": 1.1611015337951718e-06,
+    "min_loss_standardised": 1.9528684323717413e-07,
+    "wall_clock_seconds": 6.19,
+    "price_scaler": {
+      "mean": [
+        14.413127885589011
+      ],
+      "std": [
+        12.981044170339826
+      ]
+    },
+    "input_scaler": {
+      "mean": [
+        100.0,
+        1.125
+      ],
+      "std": [
+        23.827335887250833,
+        0.6187184335382291
+      ]
+    }
+  },
+  "shape_violations_exact_bs_reference": {
+    "monotonicity": {
+      "comparisons": 4000,
+      "violations": 0,
+      "violation_pct": 0.0,
+      "worst_violation_magnitude": 0.0
+    },
+    "convexity": {
+      "comparisons": 3995,
+      "violations": 0,
+      "violation_pct": 0.0,
+      "worst_violation_magnitude": 0.0
+    },
+    "calendar": {
+      "comparisons": 3204,
+      "violations": 0,
+      "violation_pct": 0.0,
+      "worst_violation_magnitude": 0.0
+    }
+  },
+  "environment": {
+    "python": "3.9.6",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "numpy": "2.0.2",
+    "scipy": "1.13.1",
+    "torch": "2.8.0",
+    "matplotlib": "3.9.4"
+  },
+  "config": {
+    "market": {
+      "S": 100.0,
+      "r": 0.03,
+      "q": 0.0,
+      "sigma": 0.2
+    },
+    "maturities": [
+      0.25,
+      0.6875,
+      1.125,
+      1.5625,
+      2.0
+    ],
+    "train": {
+      "n_strikes_per_maturity": 32,
+      "strike_min": 60.0,
+      "strike_max": 140.0
+    },
+    "test": {
+      "n": 3000,
+      "numpy_seed": 2026,
+      "strike_range": [
+        60.0,
+        140.0
+      ],
+      "maturity_range": [
+        0.25,
+        2.0
+      ]
+    },
+    "model": {
+      "inputs": [
+        "strike",
+        "maturity"
+      ],
+      "hidden_layers": [
+        64,
+        64
+      ],
+      "activation": "tanh",
+      "output": "call price (standardised)",
+      "constraints": "none",
+      "arbitrage_penalty": "none"
+    },
+    "training": {
+      "torch_seed": 42,
+      "loss": "MSE on standardised prices",
+      "optimizer": "Adam",
+      "learning_rate": 0.001,
+      "batch": "full batch (all 160 observations)",
+      "max_epochs": 20000,
+      "convergence_check": "none: all max_epochs are run (no early stopping)",
+      "checkpoint_selection": {
+        "rule": "primary model = weights with the lowest full-batch training MSE over all 20,000 epochs (ties -> earliest epoch). Selected on training loss only; test data are never used for selection.",
+        "loss_definition": "training_loss.csv row e is the MSE of the weights at the start of epoch e, i.e. before that epoch's Adam update",
+        "history": "revision 2. Revision 1 used the final-epoch weights as primary; its final epoch fell inside a transient Adam loss spike, so this rule was adopted after seeing revision-1 results. Final-epoch results are retained as a sensitivity analysis."
+      },
+      "input_normalisation": "z-score per input using training mean/std",
+      "output_normalisation": "z-score using training price mean/std",
+      "dtype": "float64",
+      "device": "cpu"
+    },
+    "shape_checks": {
+      "n_dense_strikes": 801,
+      "strike_min": 60.0,
+      "strike_max": 140.0,
+      "tolerance": 1e-08,
+      "sensitivity_tolerances": [
+        0.0,
+        1e-08,
+        1e-06,
+        0.0001,
+        0.001,
+        0.01
+      ],
+      "prices_used": "neural-network predictions (float64)"
+    }
+  }
+}
